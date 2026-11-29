@@ -142,6 +142,25 @@
         );
         return match ? match[2] : null;
       }
+      // Microsoft Clarity, loaded only after the visitor accepts. Clarity supports
+      // one project per page.
+      var CLARITY_IDS = ["zlb6nh2qxb"];
+      function loadClarity() {
+        CLARITY_IDS.forEach(function (id) {
+          (function (c, l, a, r, i, t, y) {
+            c[a] =
+              c[a] ||
+              function () {
+                (c[a].q = c[a].q || []).push(arguments);
+              };
+            t = l.createElement(r);
+            t.async = 1;
+            t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0];
+            y.parentNode.insertBefore(t, y);
+          })(window, document, "clarity", "script", id);
+        });
+      }
       function showBanner() {
         document.getElementById("cookie-banner").style.display = "block";
       }
@@ -153,18 +172,7 @@
           showBanner();
         } else if (getCookie("clarityConsent") === "accepted") {
           // Load Clarity if accepted
-          (function (c, l, a, r, i, t, y) {
-            c[a] =
-              c[a] ||
-              function () {
-                (c[a].q = c[a].q || []).push(arguments);
-              };
-            t = l.createElement(r);
-            t.async = 1;
-            t.src = "https://www.clarity.ms/tag/vmgzzcc4su";
-            y = l.getElementsByTagName(r)[0];
-            y.parentNode.insertBefore(t, y);
-          })(window, document, "clarity", "script", "vmgzzcc4su");
+          loadClarity();
         }
         var acceptBtn = document.getElementById("cookie-accept");
         var declineBtn = document.getElementById("cookie-decline");
@@ -173,18 +181,7 @@
             setCookie("clarityConsent", "accepted", 365);
             hideBanner();
             // Load Clarity
-            (function (c, l, a, r, i, t, y) {
-              c[a] =
-                c[a] ||
-                function () {
-                  (c[a].q = c[a].q || []).push(arguments);
-                };
-              t = l.createElement(r);
-              t.async = 1;
-              t.src = "https://www.clarity.ms/tag/vmgzzcc4su";
-              y = l.getElementsByTagName(r)[0];
-              y.parentNode.insertBefore(t, y);
-            })(window, document, "clarity", "script", "vmgzzcc4su");
+            loadClarity();
           };
         }
         if (declineBtn) {

@@ -1,182 +1,126 @@
 <template>
-  <footer class="footer" role="contentinfo" aria-label="Footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="#" class="footer-logo" aria-label="SpoolSync Home">
-          <img
-            src="/logo.svg"
-            width="28"
-            height="28"
-            alt="SpoolSync logo"
-            class="footer-logo-img"
-            loading="lazy"
-          />
-          SpoolSync
+  <footer class="band footer">
+    <div class="foot-grid pad">
+      <div class="foot-brand">
+        <img src="/title.svg" alt="SpoolSync" width="118" height="30" />
+        <p>Local-first filament tracking software.</p>
+        <a :href="ORG" target="_blank" rel="noopener" class="icon-btn" aria-label="SpoolSync on GitHub">
+          <GithubIcon :size="16" />
         </a>
-        <p class="footer-tagline">
-          Open-source filament management<br />for serious 3D printing setups.
-        </p>
       </div>
 
-      <div class="footer-links">
-        <div class="footer-col">
-          <div class="footer-col-title">Product</div>
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#integrations">Integrations</a>
-          <a href="https://docs.spool-sync.com/guide/getting-started.html">Get Started</a>
-          <a href="https://docs.spool-sync.com">Documentation</a>
-        </div>
-
-        <div class="footer-col">
-          <div class="footer-col-title">Resources</div>
-          <a
-            href="https://github.com/Spool-Sync/SpoolSync-App"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
-          <a
-            href="https://github.com/Spool-Sync/SpoolSync-App/issues"
-            target="_blank"
-            rel="noopener"
-            >Report Issue</a
-          >
-          <a
-            href="https://github.com/Spool-Sync/SpoolSync-App/releases"
-            target="_blank"
-            rel="noopener"
-            >Releases</a
-          >
-          <a
-            href="https://github.com/Spool-Sync/SpoolSync-App/blob/main/LICENSE"
-            target="_blank"
-            rel="noopener"
-            >License</a
-          >
-        </div>
-
-        <div class="footer-col">
-          <div class="footer-col-title">Tech Stack</div>
-          <a href="https://vuejs.org" target="_blank" rel="noopener">Vue 3</a>
-          <a href="https://www.prisma.io" target="_blank" rel="noopener"
-            >Prisma</a
-          >
-          <a href="https://expressjs.com" target="_blank" rel="noopener"
-            >Express</a
-          >
-          <a href="https://socket.io" target="_blank" rel="noopener"
-            >Socket.IO</a
-          >
-        </div>
+      <div v-for="col in columns" :key="col.title" class="foot-col">
+        <h3><span :class="['dot', col.dot]"></span>{{ col.title }}</h3>
+        <ul>
+          <li v-for="l in col.links" :key="l.label">
+            <a :href="l.href" :target="l.ext ? '_blank' : null" :rel="l.ext ? 'noopener' : null">{{ l.label }}</a>
+          </li>
+        </ul>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <span>SpoolSync — Open Source under GPL-3.0 License</span>
-        <span>Built for makers, by makers</span>
-      </div>
+    <div class="foot-bottom pad mono">
+      <span>GPL-3.0 · SpoolSync contributors</span>
+      <span>spool-sync.com</span>
     </div>
   </footer>
 </template>
 
+<script setup>
+import GithubIcon from './GithubIcon.vue'
+import { DOCS, GET_STARTED, ORG, REPO } from '../links.js'
+
+const columns = [
+  {
+    title: 'Docs',
+    dot: 'blue',
+    links: [
+      { label: 'Getting started', href: GET_STARTED },
+      { label: 'User guide', href: `${DOCS}/guide/` },
+      { label: 'Self-hosting', href: `${DOCS}/self-hosting/` },
+      { label: 'API reference', href: `${DOCS}/reference/rest-api.html` },
+    ],
+  },
+  {
+    title: 'Ecosystem',
+    dot: 'green',
+    links: [
+      { label: 'Web app', href: `${DOCS}/components/webapp.html` },
+      { label: 'Mobile app', href: `${DOCS}/components/mobile.html` },
+      { label: 'Prusa Connect Local plugin', href: `${DOCS}/components/connect-plugin.html` },
+    ],
+  },
+  {
+    title: 'Hardware',
+    dot: 'violet',
+    links: [
+      { label: 'Overview', href: `${DOCS}/hardware/` },
+      { label: 'ESP32 scale', href: `${DOCS}/hardware/esp32-scale.html` },
+      { label: 'Spool Scale', href: `${DOCS}/hardware/spool-scale.html` },
+    ],
+  },
+  {
+    title: 'Project',
+    dot: 'amber',
+    links: [
+      { label: 'Source code', href: REPO, ext: true },
+      { label: 'All repositories', href: ORG, ext: true },
+      { label: 'Contributing', href: `${DOCS}/development/contributing.html` },
+      { label: 'Report an issue', href: `${REPO}/issues`, ext: true },
+    ],
+  },
+]
+</script>
+
 <style scoped>
-.footer {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-}
+.footer { padding-top: 64px; }
 
-.footer-inner {
+.foot-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 60px;
-  padding-top: 64px;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  gap: 32px;
   padding-bottom: 64px;
-  align-items: start;
 }
 
-.footer-logo {
+.foot-brand img { height: 24px; width: auto; }
+.foot-brand p { font-size: 13px; color: var(--text-3); margin: 14px 0 18px; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-2);
+}
+.icon-btn:hover { color: var(--text); border-color: #3a3a3a; }
+
+.foot-col h3 {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.02em;
-  margin-bottom: 14px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 16px;
 }
-.footer-logo:hover {
-  color: var(--primary);
-}
-.footer-logo-img {
-  filter: brightness(0) invert(1);
-}
+.foot-col ul { list-style: none; display: grid; gap: 10px; }
+.foot-col a { font-size: 13px; color: var(--text-2); }
+.foot-col a:hover { color: var(--text); }
 
-.footer-tagline {
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--text-muted);
-}
-
-.footer-links {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-.footer-col {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.footer-col-title {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-
-.footer-col a {
-  font-size: 13px;
-  color: var(--text-muted);
-  transition: color 0.2s;
-}
-.footer-col a:hover {
-  color: var(--text);
-}
-
-.footer-bottom {
-  border-top: 1px solid var(--border-dim);
-  padding: 18px 0;
-}
-
-.footer-bottom-inner {
+.foot-bottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  color: var(--text-dim);
+  padding-top: 18px;
+  padding-bottom: 18px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  color: var(--text-3);
 }
 
-@media (max-width: 860px) {
-  .footer-inner {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  .footer-bottom-inner {
-    flex-direction: column;
-    gap: 6px;
-    text-align: center;
-  }
-}
-
-@media (max-width: 520px) {
-  .footer-links {
-    grid-template-columns: 1fr 1fr;
-  }
+@media (max-width: 900px) {
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: span 2; }
 }
 </style>

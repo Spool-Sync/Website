@@ -1,222 +1,115 @@
 <template>
-  <header :class="['navbar', { scrolled }]" role="banner">
-    <div class="container nav-inner">
-      <a href="#" class="nav-logo" aria-label="SpoolSync Home">
-        <img
-          src="/logo.svg"
-          width="32"
-          height="32"
-          alt="SpoolSync logo"
-          class="nav-logo-img"
-          loading="lazy"
-        />
-        <span>SpoolSync</span>
+  <header :class="['nav', { scrolled }]">
+    <div class="frame nav-inner pad">
+      <a href="#" class="nav-logo" aria-label="SpoolSync home">
+        <img src="/title.svg" alt="SpoolSync" width="118" height="30" />
       </a>
 
-      <nav class="nav-links" role="navigation" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#integrations">Integrations</a>
-        <a href="https://docs.spool-sync.com">Docs</a>
-        <a
-          href="https://github.com/Spool-Sync/SpoolSync-App"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub repository"
-          >GitHub</a
-        >
+      <nav class="nav-links" aria-label="Main">
+        <a v-for="l in links" :key="l.label" :href="l.href">{{ l.label }}</a>
       </nav>
 
-      <a
-        href="https://docs.spool-sync.com/guide/getting-started.html"
-        class="btn btn-primary nav-cta"
-        aria-label="Get Started"
-        >Get Started</a
-      >
-
-      <button
-        class="nav-mobile-toggle"
-        @click="mobileOpen = !mobileOpen"
-        aria-label="Toggle menu"
-        aria-controls="nav-mobile"
-        :aria-expanded="mobileOpen.toString()"
-      >
-        <span :class="{ active: mobileOpen }"></span>
-        <span :class="{ active: mobileOpen }"></span>
-        <span :class="{ active: mobileOpen }"></span>
-      </button>
+      <div class="nav-right">
+        <a :href="repo" target="_blank" rel="noopener" class="btn btn-line nav-gh">
+          <GithubIcon />
+          GitHub
+        </a>
+        <button
+          class="nav-burger"
+          :aria-expanded="open"
+          aria-controls="mobile-menu"
+          aria-label="Menu"
+          @click="open = !open"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
 
-    <div
-      :class="['nav-mobile', { open: mobileOpen }]"
-      id="nav-mobile"
-      role="navigation"
-      aria-label="Mobile navigation"
-    >
-      <a href="#features" @click="mobileOpen = false">Features</a>
-      <a href="#how-it-works" @click="mobileOpen = false">How it works</a>
-      <a href="#integrations" @click="mobileOpen = false">Integrations</a>
-      <a href="https://docs.spool-sync.com" @click="mobileOpen = false">Docs</a>
-      <a
-        href="https://github.com/Spool-Sync/SpoolSync-App"
-        target="_blank"
-        rel="noopener"
-        aria-label="GitHub repository"
-        >GitHub</a
-      >
-      <a
-        href="https://docs.spool-sync.com/guide/getting-started.html"
-        class="btn btn-primary"
-        style="text-align: center"
-        @click="mobileOpen = false"
-        aria-label="Get Started"
-        >Get Started</a
-      >
+    <div v-if="open" id="mobile-menu" class="mobile-menu pad">
+      <a v-for="l in links" :key="l.label" :href="l.href" @click="open = false">{{ l.label }}</a>
+      <a :href="repo" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import GithubIcon from './GithubIcon.vue'
+import { DOCS, REPO } from '../links.js'
 
-const scrolled = ref(false);
-const mobileOpen = ref(false);
+const repo = REPO
+const links = [
+  { label: 'Docs', href: DOCS },
+  { label: 'Features', href: '#features' },
+  { label: 'Hardware', href: `${DOCS}/hardware/` },
+  { label: 'API', href: `${DOCS}/reference/rest-api.html` },
+  { label: 'Self-hosting', href: `${DOCS}/self-hosting/` },
+]
 
-function onScroll() {
-  scrolled.value = window.scrollY > 40;
-}
-onMounted(() => window.addEventListener("scroll", onScroll));
-onUnmounted(() => window.removeEventListener("scroll", onScroll));
+const open = ref(false)
+const scrolled = ref(false)
+const onScroll = () => { scrolled.value = window.scrollY > 8 }
+onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <style scoped>
-.navbar {
-  position: fixed;
+.nav {
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  transition:
-    background 0.3s,
-    border-color 0.3s,
-    backdrop-filter 0.3s;
+  z-index: 50;
+  background: rgb(10 10 10 / 70%);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
 }
-
-.navbar.scrolled {
-  background: rgba(8, 9, 14, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom-color: var(--border);
-}
+.nav.scrolled { border-bottom-color: var(--line-soft); }
 
 .nav-inner {
   display: flex;
   align-items: center;
-  height: 68px;
-  gap: 40px;
+  gap: 36px;
+  height: 64px;
+  border-left-color: transparent;
+  border-right-color: transparent;
 }
 
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  flex-shrink: 0;
-}
+.nav-logo img { height: 26px; width: auto; }
 
-.nav-logo:hover {
-  color: var(--primary);
-}
-.nav-logo span {
-  transition: color 0.2s;
-}
-.nav-logo-img {
-  filter: brightness(0) invert(1);
-}
+.nav-links { display: flex; gap: 26px; }
+.nav-links a { font-size: 14px; color: var(--text-2); transition: color 0.15s; }
+.nav-links a:hover { color: var(--text); }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  flex: 1;
-}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-gh { height: 34px; font-size: 13px; }
 
-.nav-links a {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-muted);
-  transition: color 0.2s;
-}
-.nav-links a:hover {
-  color: var(--text);
-}
-
-.nav-cta {
-  margin-left: auto;
-  padding: 10px 20px;
-  font-size: 13px;
-}
-
-.nav-mobile-toggle {
+.nav-burger {
   display: none;
   flex-direction: column;
+  justify-content: center;
   gap: 5px;
+  width: 34px;
+  height: 34px;
   background: none;
-  border: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
   cursor: pointer;
-  padding: 4px;
-  margin-left: auto;
+  padding: 0 9px;
 }
+.nav-burger span { display: block; height: 1.5px; background: var(--text); }
 
-.nav-mobile-toggle span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--text-muted);
-  border-radius: 1px;
-  transition: all 0.25s;
-}
-
-.nav-mobile {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 24px 20px;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-}
-
-.nav-mobile.open {
+.mobile-menu {
   display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 8px;
+  padding-bottom: 16px;
 }
+.mobile-menu a { padding: 10px 0; color: var(--text-2); border-bottom: 1px solid var(--line-soft); }
 
-.nav-mobile a {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-muted);
-  padding: 10px 4px;
-  border-bottom: 1px solid var(--border-dim);
-  transition: color 0.2s;
-}
-.nav-mobile a:hover {
-  color: var(--text);
-}
-.nav-mobile a:last-child {
-  border: none;
-  margin-top: 8px;
-}
-
-@media (max-width: 768px) {
-  .nav-links,
-  .nav-cta {
-    display: none;
-  }
-  .nav-mobile-toggle {
-    display: flex;
-  }
+@media (max-width: 860px) {
+  .nav-links, .nav-gh { display: none; }
+  .nav-burger { display: flex; }
 }
 </style>

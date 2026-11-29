@@ -168,7 +168,7 @@
               <dt>settings</dt><dd class="no">[]</dd>
             </dl>
             <div class="code-foot mono">
-              <span class="dot green"></span> signed in through Authentik · groups mapped to roles
+              <span class="dot green"></span> signed in with your identity provider · groups mapped to roles
             </div>
           </div>
         </div>

@@ -31,9 +31,15 @@
     </div>
 
     <div class="works pad">
-      <p class="works-label">SpoolSync works with</p>
+      <p class="works-label mono">works with</p>
       <ul class="works-list">
-        <li v-for="w in works" :key="w">{{ w }}</li>
+        <li v-for="w in works" :key="w.name">
+          <span :class="['dot', w.dot]"></span>
+          <span class="works-text">
+            <span class="works-name">{{ w.name }}</span>
+            <span class="works-kind mono">{{ w.kind }}</span>
+          </span>
+        </li>
       </ul>
     </div>
   </section>
@@ -58,12 +64,12 @@ const materials = [
 ]
 
 const works = [
-  'PrusaLink',
-  'Prusa Connect Local',
-  'OpenPrintTag NFC',
-  'ESP32 scales',
-  'Bluetooth scales',
-  'OpenID Connect',
+  { name: 'PrusaLink', kind: 'printers', dot: 'blue' },
+  { name: 'Prusa Connect Local', kind: 'printers', dot: 'blue' },
+  { name: 'OpenPrintTag', kind: 'NFC tags', dot: 'violet' },
+  { name: 'ESP32 scales', kind: 'weighing', dot: 'green' },
+  { name: 'Bluetooth scales', kind: 'weighing', dot: 'green' },
+  { name: 'OpenID Connect', kind: 'sign-in', dot: 'amber' },
 ]
 </script>
 
@@ -145,10 +151,14 @@ const works = [
   padding-bottom: 0;
 }
 .works-label {
-  font-size: 14px;
-  color: var(--text-2);
+  font-size: 11px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   padding: 26px 24px 26px 0;
   border-right: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
 }
 .works-list {
   list-style: none;
@@ -158,14 +168,14 @@ const works = [
 .works-list li {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #8a8a8a;
-  padding: 0 10px;
+  gap: 10px;
+  padding: 18px 16px;
   border-right: 1px solid var(--line-soft);
+  cursor: default;
 }
+.works-text { display: flex; flex-direction: column; gap: 2px; }
+.works-name { font-size: 13px; color: var(--text-2); }
+.works-kind { font-size: 10px; color: var(--text-3); }
 .works-list li:last-child { border-right: 0; }
 
 @keyframes marquee {
@@ -177,6 +187,6 @@ const works = [
   .works { grid-template-columns: 1fr; }
   .works-label { border-right: 0; padding-bottom: 6px; }
   .works-list { grid-template-columns: repeat(3, 1fr); }
-  .works-list li { padding: 14px 6px; border-bottom: 1px solid var(--line-soft); }
+  .works-list li { padding: 14px 10px; border-bottom: 1px solid var(--line-soft); }
 }
 </style>

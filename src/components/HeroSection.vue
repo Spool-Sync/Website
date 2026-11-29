@@ -26,7 +26,7 @@
         </p>
 
         <div class="hero-actions reveal reveal-delay-3">
-          <a href="#get-started" class="btn btn-primary">
+          <a href="https://docs.spool-sync.com/guide/getting-started.html" class="btn btn-primary">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
                 d="M3 8h10M9 4l4 4-4 4"

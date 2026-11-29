@@ -44,7 +44,6 @@ const steps = [
     icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
     title: 'Deploy in one command',
     description: 'Clone the repository and spin up the full stack with Docker Compose. PostgreSQL, backend, and frontend all come pre-configured.',
-    code: 'docker compose up -d',
   },
   {
     icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2.5 2.5 0 00-2.45 3l1.5 6A2.5 2.5 0 008 19h.5"/><path d="M17.5 8a2.5 2.5 0 012.45 3l-1.5 6A2.5 2.5 0 0116 19h-.5"/><path d="M8 19h8"/></svg>`,

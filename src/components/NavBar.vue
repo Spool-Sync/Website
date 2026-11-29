@@ -17,6 +17,7 @@
         <a href="#features">Features</a>
         <a href="#how-it-works">How it works</a>
         <a href="#integrations">Integrations</a>
+        <a href="https://docs.spool-sync.com">Docs</a>
         <a
           href="https://github.com/Spool-Sync/SpoolSync-App"
           target="_blank"
@@ -27,7 +28,7 @@
       </nav>
 
       <a
-        href="#get-started"
+        href="https://docs.spool-sync.com/guide/getting-started.html"
         class="btn btn-primary nav-cta"
         aria-label="Get Started"
         >Get Started</a
@@ -55,6 +56,7 @@
       <a href="#features" @click="mobileOpen = false">Features</a>
       <a href="#how-it-works" @click="mobileOpen = false">How it works</a>
       <a href="#integrations" @click="mobileOpen = false">Integrations</a>
+      <a href="https://docs.spool-sync.com" @click="mobileOpen = false">Docs</a>
       <a
         href="https://github.com/Spool-Sync/SpoolSync-App"
         target="_blank"
@@ -63,7 +65,7 @@
         >GitHub</a
       >
       <a
-        href="#get-started"
+        href="https://docs.spool-sync.com/guide/getting-started.html"
         class="btn btn-primary"
         style="text-align: center"
         @click="mobileOpen = false"

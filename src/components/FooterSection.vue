@@ -24,7 +24,8 @@
           <a href="#features">Features</a>
           <a href="#how-it-works">How it works</a>
           <a href="#integrations">Integrations</a>
-          <a href="#get-started">Get Started</a>
+          <a href="https://docs.spool-sync.com/guide/getting-started.html">Get Started</a>
+          <a href="https://docs.spool-sync.com">Documentation</a>
         </div>
 
         <div class="footer-col">

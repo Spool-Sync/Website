@@ -37,9 +37,6 @@
             <span class="svc-port">{{ s.port }}</span>
           </li>
         </ul>
-        <div class="term-foot mono">
-          <span class="mute">first start</span> administrator account created · password in the backend log
-        </div>
       </div>
     </div>
   </section>
@@ -114,8 +111,6 @@ const services = [
 .svc-image { color: #93a8d8; }
 .svc-port { color: var(--text-3); }
 
-.term-foot { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--text-2); }
-.mute { color: var(--amber); margin-right: 8px; }
 
 @media (max-width: 900px) {
   .install { grid-template-columns: 1fr; }
